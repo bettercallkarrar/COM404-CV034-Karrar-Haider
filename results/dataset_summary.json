@@ -1,0 +1,62 @@
+{
+  "dataset": "BreastMNIST (MedMNIST v2+)",
+  "resolution": "128x128",
+  "total_images": 780,
+  "file_md5": "363e4b3f8d712e9b5de15470a2aaadf1",
+  "expected_md5": "363e4b3f8d712e9b5de15470a2aaadf1",
+  "md5_verified": true,
+  "label_mapping": {
+    "clinical_0": "Benign/Normal",
+    "clinical_1": "Malignant",
+    "remapping_rule": "y_clinical = 1 if y_raw == 0 (malignant) else 0 (normal/benign)"
+  },
+  "splits": {
+    "train": {
+      "n_images": 546,
+      "n_malignant": 147,
+      "n_benign_normal": 399,
+      "malignant_ratio": 0.2692,
+      "raw_label_0_count": 147,
+      "raw_label_1_count": 399,
+      "unique_hashes": 546,
+      "within_split_duplicates": 0,
+      "pixel_min": 0,
+      "pixel_max": 255,
+      "pixel_mean": 83.55,
+      "pixel_std": 55.35
+    },
+    "val": {
+      "n_images": 78,
+      "n_malignant": 21,
+      "n_benign_normal": 57,
+      "malignant_ratio": 0.2692,
+      "raw_label_0_count": 21,
+      "raw_label_1_count": 57,
+      "unique_hashes": 78,
+      "within_split_duplicates": 0,
+      "pixel_min": 0,
+      "pixel_max": 255,
+      "pixel_mean": 86.41,
+      "pixel_std": 56.16
+    },
+    "test": {
+      "n_images": 156,
+      "n_malignant": 42,
+      "n_benign_normal": 114,
+      "malignant_ratio": 0.2692,
+      "raw_label_0_count": 42,
+      "raw_label_1_count": 114,
+      "unique_hashes": 156,
+      "within_split_duplicates": 0,
+      "pixel_min": 0,
+      "pixel_max": 255,
+      "pixel_mean": 85.7,
+      "pixel_std": 54.89
+    }
+  },
+  "cross_split_exact_duplicates": {
+    "train_val": 0,
+    "train_test": 1,
+    "val_test": 0
+  }
+}

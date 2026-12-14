@@ -1,0 +1,27 @@
+# Datasets and large binary artifacts (Course rule: never upload datasets or models > 50 MB)
+data/*.npz
+data/*.npy
+data/*.csv
+data/processed/
+models/
+
+# Python caches and environments
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# Notebooks and OS files
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+
+# Incomplete downloads and local training artifacts
+data/*.tmp
+*.pt
+*.pth
+*.pkl
+.env
