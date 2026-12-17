@@ -1,0 +1,10 @@
+layer,output_shape,params,formula
+"block1.conv (3x3, S=1, P=1) + BN + ReLU",128x128x16,192,(3*3*1+1)*16 + 2*16
+"block1.maxpool (2x2, S=2)",64x64x16,0,0
+"block2.conv (3x3, S=1, P=1) + BN + ReLU",64x64x32,4704,(3*3*16+1)*32 + 2*32
+"block2.maxpool (2x2, S=2)",32x32x32,0,0
+"block3.conv (3x3, S=1, P=1) + BN + ReLU",32x32x64,18624,(3*3*32+1)*64 + 2*64
+"block3.maxpool (2x2, S=2)",16x16x64,0,0
+"block4.conv (3x3, S=1, P=1) + BN + ReLU",16x16x64,37056,(3*3*64+1)*64 + 2*64
+block4.global_avg_pool (16x16 -> 1x1),1x1x64,0,0
+classifier.dropout(0.3) + linear(64->2),2,130,(64+1)*2

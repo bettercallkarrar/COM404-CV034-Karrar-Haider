@@ -1,0 +1,16 @@
+model,operating_point,threshold,sensitivity,specificity,balanced_accuracy,f1,accuracy,tn,fp,fn,tp
+"Single LBP (8,1) + SVM",Default (0.50),0.5,0.381,0.9474,0.6642,0.5,0.7949,108,6,26,16
+"Single LBP (8,1) + SVM",Val Youden-J*,0.1797,0.8571,0.5965,0.7268,0.5806,0.6667,68,46,6,36
+"Single LBP (8,1) + SVM",Val Screen (>=90% Sens),0.1429,0.9286,0.3947,0.6617,0.52,0.5385,45,69,3,39
+3-Radius LBP + χ² k-NN,Default (0.50),0.5,0.4048,0.9386,0.6717,0.5152,0.7949,107,7,25,17
+3-Radius LBP + χ² k-NN,Val Youden-J*,0.2961,0.7381,0.7982,0.7682,0.6458,0.7821,91,23,11,31
+3-Radius LBP + χ² k-NN,Val Screen (>=90% Sens),0.0714,0.9762,0.2281,0.6021,0.4795,0.4295,26,88,1,41
+3-Radius LBP (Global) + SVM,Default (0.50),0.5,0.5476,0.9123,0.7299,0.6133,0.8141,104,10,19,23
+3-Radius LBP (Global) + SVM,Val Youden-J*,0.2292,0.7857,0.7018,0.7437,0.6055,0.7244,80,34,9,33
+3-Radius LBP (Global) + SVM,Val Screen (>=90% Sens),0.1332,0.9048,0.4561,0.6805,0.5352,0.5769,52,62,4,38
+3-Radius LBP (Grid) + SVM,Default (0.50),0.5,0.5476,0.9386,0.7431,0.6389,0.8333,107,7,19,23
+3-Radius LBP (Grid) + SVM,Val Youden-J*,0.2546,0.7619,0.8421,0.802,0.6957,0.8205,96,18,10,32
+3-Radius LBP (Grid) + SVM,Val Screen (>=90% Sens),0.2639,0.7619,0.8421,0.802,0.6957,0.8205,96,18,10,32
+Small CNN (4 blocks),Default (0.50),0.5,0.9762,0.2982,0.6372,0.5031,0.4808,34,80,1,41
+Small CNN (4 blocks),Val Youden-J*,0.7927,0.6905,0.8772,0.7838,0.6824,0.8269,100,14,13,29
+Small CNN (4 blocks),Val Screen (>=90% Sens),0.7591,0.7619,0.8421,0.802,0.6957,0.8205,96,18,10,32

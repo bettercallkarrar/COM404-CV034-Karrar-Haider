@@ -1,0 +1,465 @@
+{
+  "class_mean_chi2_distance": 0.005811,
+  "main_lbp_config": {
+    "name": "3-radius (8,1)+(16,3)+(24,5) 4x4 grid",
+    "scales": [
+      [
+        8,
+        1
+      ],
+      [
+        16,
+        3
+      ],
+      [
+        24,
+        5
+      ]
+    ],
+    "grid": [
+      4,
+      4
+    ],
+    "feature_dim": 864,
+    "kernel": "rbf",
+    "C": 10.0,
+    "gamma": "scale",
+    "train_cv_auc": 0.8768
+  },
+  "global_3r_lbp_config": {
+    "name": "3-radius (8,1)+(16,2)+(24,3) global",
+    "scales": [
+      [
+        8,
+        1
+      ],
+      [
+        16,
+        2
+      ],
+      [
+        24,
+        3
+      ]
+    ],
+    "grid": [
+      1,
+      1
+    ],
+    "feature_dim": 54,
+    "kernel": "rbf",
+    "C": 10.0,
+    "gamma": "0.1",
+    "train_cv_auc": 0.8238
+  },
+  "models": [
+    {
+      "key": "baseline_single_lbp",
+      "short_label": "Single LBP (8,1) + SVM",
+      "full_name": "Baseline: Single-Scale LBP (8,1) + SVM",
+      "scales": [
+        [
+          8,
+          1
+        ]
+      ],
+      "grid": [
+        1,
+        1
+      ],
+      "feature_dim": 10,
+      "train_cv_auc": 0.7452,
+      "val_auc": 0.7686,
+      "test_auc": 0.8185,
+      "test_auc_ci": [
+        0.7471,
+        0.8866
+      ],
+      "tau_youden": 0.1797,
+      "tau_screen": 0.1429,
+      "val_metrics_youden": {
+        "threshold": 0.1797,
+        "tn": 35,
+        "fp": 22,
+        "fn": 3,
+        "tp": 18,
+        "sensitivity": 0.8571,
+        "specificity": 0.614,
+        "precision": 0.45,
+        "f1": 0.5902,
+        "accuracy": 0.6795,
+        "balanced_accuracy": 0.7356
+      },
+      "test_metrics_youden": {
+        "threshold": 0.1797,
+        "tn": 68,
+        "fp": 46,
+        "fn": 6,
+        "tp": 36,
+        "sensitivity": 0.8571,
+        "specificity": 0.5965,
+        "precision": 0.439,
+        "f1": 0.5806,
+        "accuracy": 0.6667,
+        "balanced_accuracy": 0.7268
+      },
+      "test_metrics_default": {
+        "threshold": 0.5,
+        "tn": 108,
+        "fp": 6,
+        "fn": 26,
+        "tp": 16,
+        "sensitivity": 0.381,
+        "specificity": 0.9474,
+        "precision": 0.7273,
+        "f1": 0.5,
+        "accuracy": 0.7949,
+        "balanced_accuracy": 0.6642
+      },
+      "test_metrics_screen": {
+        "threshold": 0.1429,
+        "tn": 45,
+        "fp": 69,
+        "fn": 3,
+        "tp": 39,
+        "sensitivity": 0.9286,
+        "specificity": 0.3947,
+        "precision": 0.3611,
+        "f1": 0.52,
+        "accuracy": 0.5385,
+        "balanced_accuracy": 0.6617
+      },
+      "infer_ms_per_img": 9.35
+    },
+    {
+      "key": "baseline_chi2_knn",
+      "short_label": "3-Radius LBP + \u03c7\u00b2 k-NN",
+      "full_name": "Baseline: 3-Radius LBP + Chi2 k-NN",
+      "scales": [
+        [
+          8,
+          1
+        ],
+        [
+          16,
+          2
+        ],
+        [
+          24,
+          3
+        ]
+      ],
+      "grid": [
+        1,
+        1
+      ],
+      "feature_dim": 54,
+      "train_cv_auc": 0.7861,
+      "val_auc": 0.8463,
+      "test_auc": 0.8394,
+      "test_auc_ci": [
+        0.7723,
+        0.9062
+      ],
+      "tau_youden": 0.2961,
+      "tau_screen": 0.0714,
+      "val_metrics_youden": {
+        "threshold": 0.2961,
+        "tn": 50,
+        "fp": 7,
+        "fn": 3,
+        "tp": 18,
+        "sensitivity": 0.8571,
+        "specificity": 0.8772,
+        "precision": 0.72,
+        "f1": 0.7826,
+        "accuracy": 0.8718,
+        "balanced_accuracy": 0.8672
+      },
+      "test_metrics_youden": {
+        "threshold": 0.2961,
+        "tn": 91,
+        "fp": 23,
+        "fn": 11,
+        "tp": 31,
+        "sensitivity": 0.7381,
+        "specificity": 0.7982,
+        "precision": 0.5741,
+        "f1": 0.6458,
+        "accuracy": 0.7821,
+        "balanced_accuracy": 0.7682
+      },
+      "test_metrics_default": {
+        "threshold": 0.5,
+        "tn": 107,
+        "fp": 7,
+        "fn": 25,
+        "tp": 17,
+        "sensitivity": 0.4048,
+        "specificity": 0.9386,
+        "precision": 0.7083,
+        "f1": 0.5152,
+        "accuracy": 0.7949,
+        "balanced_accuracy": 0.6717
+      },
+      "test_metrics_screen": {
+        "threshold": 0.0714,
+        "tn": 26,
+        "fp": 88,
+        "fn": 1,
+        "tp": 41,
+        "sensitivity": 0.9762,
+        "specificity": 0.2281,
+        "precision": 0.3178,
+        "f1": 0.4795,
+        "accuracy": 0.4295,
+        "balanced_accuracy": 0.6021
+      },
+      "infer_ms_per_img": 35.26
+    },
+    {
+      "key": "global_3radius_lbp",
+      "short_label": "3-Radius LBP (Global) + SVM",
+      "full_name": "3-radius (8,1)+(16,2)+(24,3) global",
+      "scales": [
+        [
+          8,
+          1
+        ],
+        [
+          16,
+          2
+        ],
+        [
+          24,
+          3
+        ]
+      ],
+      "grid": [
+        1,
+        1
+      ],
+      "feature_dim": 54,
+      "train_cv_auc": 0.8238,
+      "val_auc": 0.8404,
+      "test_auc": 0.8375,
+      "test_auc_ci": [
+        0.7663,
+        0.9075
+      ],
+      "tau_youden": 0.2292,
+      "tau_screen": 0.1332,
+      "val_metrics_youden": {
+        "threshold": 0.2292,
+        "tn": 43,
+        "fp": 14,
+        "fn": 3,
+        "tp": 18,
+        "sensitivity": 0.8571,
+        "specificity": 0.7544,
+        "precision": 0.5625,
+        "f1": 0.6792,
+        "accuracy": 0.7821,
+        "balanced_accuracy": 0.8058
+      },
+      "test_metrics_youden": {
+        "threshold": 0.2292,
+        "tn": 80,
+        "fp": 34,
+        "fn": 9,
+        "tp": 33,
+        "sensitivity": 0.7857,
+        "specificity": 0.7018,
+        "precision": 0.4925,
+        "f1": 0.6055,
+        "accuracy": 0.7244,
+        "balanced_accuracy": 0.7437
+      },
+      "test_metrics_default": {
+        "threshold": 0.5,
+        "tn": 104,
+        "fp": 10,
+        "fn": 19,
+        "tp": 23,
+        "sensitivity": 0.5476,
+        "specificity": 0.9123,
+        "precision": 0.697,
+        "f1": 0.6133,
+        "accuracy": 0.8141,
+        "balanced_accuracy": 0.7299
+      },
+      "test_metrics_screen": {
+        "threshold": 0.1332,
+        "tn": 52,
+        "fp": 62,
+        "fn": 4,
+        "tp": 38,
+        "sensitivity": 0.9048,
+        "specificity": 0.4561,
+        "precision": 0.38,
+        "f1": 0.5352,
+        "accuracy": 0.5769,
+        "balanced_accuracy": 0.6805
+      },
+      "infer_ms_per_img": 34.2
+    },
+    {
+      "key": "main_lbp_svm",
+      "short_label": "3-Radius LBP (Grid) + SVM",
+      "full_name": "3-radius (8,1)+(16,3)+(24,5) 4x4 grid",
+      "scales": [
+        [
+          8,
+          1
+        ],
+        [
+          16,
+          3
+        ],
+        [
+          24,
+          5
+        ]
+      ],
+      "grid": [
+        4,
+        4
+      ],
+      "feature_dim": 864,
+      "train_cv_auc": 0.8768,
+      "val_auc": 0.9482,
+      "test_auc": 0.8743,
+      "test_auc_ci": [
+        0.8114,
+        0.9315
+      ],
+      "tau_youden": 0.2546,
+      "tau_screen": 0.2639,
+      "val_metrics_youden": {
+        "threshold": 0.2546,
+        "tn": 49,
+        "fp": 8,
+        "fn": 1,
+        "tp": 20,
+        "sensitivity": 0.9524,
+        "specificity": 0.8596,
+        "precision": 0.7143,
+        "f1": 0.8163,
+        "accuracy": 0.8846,
+        "balanced_accuracy": 0.906
+      },
+      "test_metrics_youden": {
+        "threshold": 0.2546,
+        "tn": 96,
+        "fp": 18,
+        "fn": 10,
+        "tp": 32,
+        "sensitivity": 0.7619,
+        "specificity": 0.8421,
+        "precision": 0.64,
+        "f1": 0.6957,
+        "accuracy": 0.8205,
+        "balanced_accuracy": 0.802
+      },
+      "test_metrics_default": {
+        "threshold": 0.5,
+        "tn": 107,
+        "fp": 7,
+        "fn": 19,
+        "tp": 23,
+        "sensitivity": 0.5476,
+        "specificity": 0.9386,
+        "precision": 0.7667,
+        "f1": 0.6389,
+        "accuracy": 0.8333,
+        "balanced_accuracy": 0.7431
+      },
+      "test_metrics_screen": {
+        "threshold": 0.2639,
+        "tn": 96,
+        "fp": 18,
+        "fn": 10,
+        "tp": 32,
+        "sensitivity": 0.7619,
+        "specificity": 0.8421,
+        "precision": 0.64,
+        "f1": 0.6957,
+        "accuracy": 0.8205,
+        "balanced_accuracy": 0.802
+      },
+      "infer_ms_per_img": 34.26
+    },
+    {
+      "key": "small_cnn",
+      "short_label": "Small CNN (4 blocks)",
+      "full_name": "Small CNN (60,706 params, from scratch)",
+      "scales": null,
+      "grid": null,
+      "feature_dim": 60706,
+      "train_cv_auc": null,
+      "val_auc": 0.9332,
+      "test_auc": 0.8563,
+      "test_auc_ci": [
+        0.7759,
+        0.9186
+      ],
+      "tau_youden": 0.7927,
+      "tau_screen": 0.7591,
+      "val_metrics_youden": {
+        "threshold": 0.7927,
+        "tn": 53,
+        "fp": 4,
+        "fn": 4,
+        "tp": 17,
+        "sensitivity": 0.8095,
+        "specificity": 0.9298,
+        "precision": 0.8095,
+        "f1": 0.8095,
+        "accuracy": 0.8974,
+        "balanced_accuracy": 0.8697
+      },
+      "test_metrics_youden": {
+        "threshold": 0.7927,
+        "tn": 100,
+        "fp": 14,
+        "fn": 13,
+        "tp": 29,
+        "sensitivity": 0.6905,
+        "specificity": 0.8772,
+        "precision": 0.6744,
+        "f1": 0.6824,
+        "accuracy": 0.8269,
+        "balanced_accuracy": 0.7838
+      },
+      "test_metrics_default": {
+        "threshold": 0.5,
+        "tn": 34,
+        "fp": 80,
+        "fn": 1,
+        "tp": 41,
+        "sensitivity": 0.9762,
+        "specificity": 0.2982,
+        "precision": 0.3388,
+        "f1": 0.5031,
+        "accuracy": 0.4808,
+        "balanced_accuracy": 0.6372
+      },
+      "test_metrics_screen": {
+        "threshold": 0.7591,
+        "tn": 96,
+        "fp": 18,
+        "fn": 10,
+        "tp": 32,
+        "sensitivity": 0.7619,
+        "specificity": 0.8421,
+        "precision": 0.64,
+        "f1": 0.6957,
+        "accuracy": 0.8205,
+        "balanced_accuracy": 0.802
+      },
+      "infer_ms_per_img": 7.65,
+      "best_epoch": 28,
+      "total_params": 60706
+    }
+  ]
+}
