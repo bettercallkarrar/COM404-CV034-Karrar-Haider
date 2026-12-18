@@ -1,13 +1,13 @@
 # CV-034 · Breast-Ultrasound Texture Analysis with LBP
 
+[![View the CV-034 report (PDF)](report/assets/report-badge.svg)](report/report.pdf)
+
 - **Student:** Karrar Haider Hussein Mohammed Al-Azzawi (كرار حيدر حسين محمد العزاوي)
 - **Study Mode:** Morning Study (الدراسة الصباحية)
 - **Course:** COM404 Computer Vision · Al-Farabi University (Academic Year 2026–2027)
 - **Lecturer:** Dr. Almuntadher Mahmood
 - **Project Code:** `CV-034` (Medical Imaging · Lectures 7, 10 and 11, with Lecture 13 for the CNN comparison)
 - **GitHub:** [COM404-CV034-Karrar-Haider](https://github.com/bettercallkarrar/COM404-CV034-Karrar-Haider)
-- **Report:** [Two-Page Academic Report (PDF)](report/report.pdf)
-
 
 ---
 
@@ -63,6 +63,7 @@ COM404-CV034-Karrar-Haider/
 │   └── REQUIREMENTS_TRACEABILITY.md
 ├── results/                    # Metrics CSV/JSON and 300 DPI visualizations
 └── report/
+    ├── assets/                 # Al-Farabi emblem and local README badge
     └── report.pdf              # Strict 2-page A4 academic submission report
 ```
 
@@ -106,6 +107,8 @@ python src/generate_report.py
 ```
 
 Run training before evaluation. Model files are generated locally in `models/`. The recorded CNN run stopped after 44 epochs. Timings and learned weights can differ across CPUs and package versions even with seed 42. For a fresh run, use a separate checkout to preserve the supplied results. Compare the new CSV and figures against this README and review the analysis before submitting a regenerated report. The supplied table describes the archived run.
+
+**Reproduction check.** In a separate CPU run (Python 3.12, PyTorch 2.8.0+cpu, scikit-learn 1.8.0, seed 42), all four LBP classifiers reproduced the archived test AUCs to four decimal places. The retrained CNN reached a test AUC of 0.8490, compared with 0.8563 in the archived run. The report, figures and table below all refer to the same archived run.
 
 ## Results (Held-Out BreastMNIST Test Split, *n* = 156)
 
@@ -165,4 +168,4 @@ For detailed derivations and traceability, see [docs/COURSE_ALIGNMENT.md](docs/C
 - **Original BUSI Source:** Al-Dhabyani, W., Gomaa, M., Khaled, H., & Fahmy, A. (2020). *Dataset of breast ultrasound images.* Data in Brief, 28, 104863.
 - **LBP Method:** Ojala, T., Pietikäinen, M., & Mäenpää, T. (2002). *Multiresolution gray-scale and rotation invariant texture classification with local binary patterns.* IEEE TPAMI, 24(7), 971–987.
 - **Software Libraries:** NumPy, SciPy, Pillow, Matplotlib, scikit-learn (Pedregosa et al., 2011), PyTorch (Paszke et al., 2019), ReportLab, pytest.
-- **AI Assistant Disclosure:** Google Antigravity (Gemini) assisted with implementation and report preparation. ChatGPT assisted with review, selected tests, documentation and packaging.
+- **AI Assistant Disclosure:** Google Antigravity (Gemini) assisted with implementation and report preparation. ChatGPT assisted with review, tests, documentation, report layout and drafting, and packaging.
